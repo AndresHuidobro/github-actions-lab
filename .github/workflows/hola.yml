@@ -4,15 +4,29 @@ on:
   workflow_dispatch:
 
 jobs:
-  saludar:
+  generar-reporte:
     runs-on: ubuntu-latest
     steps:
-      - name: Decir hola
-        run: echo "Hola, soy Andres y este es mi primer workflow"
-
-      - name: Ver en qué máquina estoy
+      - name: Crear un archivo de reporte
         run: |
-          echo "Sistema operativo:"
-          uname -a
-          echo "Carpeta actual:"
-          pwd
+          echo "Reporte generado por Andres" > reporte.txt
+          echo "Fecha: $(date)" >> reporte.txt
+          cat reporte.txt
+
+      - name: Guardar el archivo como artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mi-reporte
+          path: reporte.txt
+
+  leer-reporte:
+    needs: generar-reporte
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mi-reporte
+
+      - name: Leer el archivo que vino del otro job
+        run: cat reporte.txt
