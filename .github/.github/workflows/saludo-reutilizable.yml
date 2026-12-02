@@ -1,0 +1,18 @@
+name: Saludo reutilizable
+
+on:
+  workflow_call:
+    inputs:
+      nombre:
+        type: string
+        required: true
+      entorno:
+        type: string
+        default: "dev"
+
+jobs:
+  saludar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Saludo con parámetros
+        run: echo "Hola ${{ inputs.nombre }}, desplegando en ${{ inputs.entorno }}"
