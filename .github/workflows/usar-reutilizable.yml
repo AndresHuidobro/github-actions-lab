@@ -1,0 +1,18 @@
+name: Usar el reutilizable
+
+on:
+  workflow_dispatch:
+
+jobs:
+  desplegar-dev:
+    uses: ./.github/workflows/saludo-reutilizable.yml
+    with:
+      nombre: "Andres"
+      entorno: "dev"
+
+  desplegar-prod:
+    needs: desplegar-dev
+    uses: ./.github/workflows/saludo-reutilizable.yml
+    with:
+      nombre: "Andres"
+      entorno: "produccion"
