@@ -1,0 +1,18 @@
+name: Mi primer workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  saludar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decir hola
+        run: echo "Hola, soy Andres y este es mi primer workflow"
+
+      - name: Ver en qué máquina estoy
+        run: |
+          echo "Sistema operativo:"
+          uname -a
+          echo "Carpeta actual:"
+          pwd
