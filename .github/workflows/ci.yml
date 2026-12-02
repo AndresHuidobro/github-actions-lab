@@ -1,0 +1,28 @@
+# WORKFLOW PRINCIPAL: se dispara con eventos y llama al workflow reutilizable.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:      # botón "Run workflow" manual
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Llamada al workflow reutilizable (a nivel de JOB)
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      image-name: lab-app
+
+  deploy-dev:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev      # environments: aprobaciones y secretos por entorno
+    steps:
+      - name: Simular despliegue
+        run: echo "Desplegando ${{ github.sha }} en DEV"

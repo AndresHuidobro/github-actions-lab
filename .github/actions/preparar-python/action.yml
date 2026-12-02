@@ -1,0 +1,17 @@
+# COMPOSITE ACTION: agrupa STEPS repetidos para usarlos como un solo step.
+name: "Preparar Python"
+description: "Instala Python y las dependencias de la app"
+inputs:
+  python-version:
+    description: "Versión de Python"
+    required: false
+    default: "3.12"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Instalar dependencias
+      shell: bash
+      run: pip install -r app/requirements.txt

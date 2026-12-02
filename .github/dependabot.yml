@@ -1,0 +1,11 @@
+# Dependabot (parte de la seguridad de GitHub): revisa dependencias y actions
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/app"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
