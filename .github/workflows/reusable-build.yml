@@ -19,7 +19,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Usa la composite action del mismo repo
       - uses: ./.github/actions/preparar-python
         with:
@@ -31,7 +31,7 @@ jobs:
     needs: test          # solo corre si las pruebas pasan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Construir imagen Docker
         run: docker build -t ${{ inputs.image-name }}:${{ github.sha }} .
       - name: Probar la imagen (smoke test)
